@@ -1,3 +1,7 @@
+### Intro
+En este workshop vamos a replicar la aplicación web que se hizo en el [workshop de React](https://github.com/leoasis/workshop-pensando-en-react) dado por nuestro amigo @lenny. Se trata de una app que permite ver artistas de **Spotify** y marcar algunos de ellos como favoritos.
+Para eso tendremos una aplicación con navegación basada en tabs: uno para la `Home` que muestra el listado de todos los artistas y otro de `Favoritos` en el que veremos sólo aquellos que seleccionemos como nuestros preferidos.
+
 ### Creando el proyecto
 1. Descargá el Expo XDE
 1. Abrilo y registrate/logueate
@@ -8,6 +12,33 @@
  * **Hot Reload**: al hacer un cambio en tu código la aplicación **NO se reincia** pero muestra los cambios aplicados. (NOTA: en ciertos casos los cambios no se reflejan y hace falta reiniciar la app)
 
 ### Empezando a desarrollar nuestra aplicación
+#### 1) Definiendo la estructura básica de tabs y pantallas
 Siempre es recomendable usar un sistema de versionado desde el principio de nuestro proyecto, en este caso usando `git`. Por eso lo primero que vamos a hacer es hacer un _commit_ inicial.
 
-Vamos a empezar 
+Vamos a empezar armando la estructura de nuestro proyecto que va a consistir en dos tabs (`Home` y `Favoritos`). Para eso vamos a borrar parte del código que nos provee Expo al crear el proyecto y dejar solamente esos dos tabs vacíos. En particular, borramos `SettingsScreen.js`, renombramos `LinksScreen.js` a `FavoritesScreen.js` (usando `git mv` !!), cambiamos los títulos de los tabs en `MainTabNavigator.js` y borramos el contenido de ambas _screens_.
+
+Volvemos a hacer otro _commit_ para empezar nuestro proyecto de manera _más limpia_.
+
+#### 2) Armando un componente para mostrar cada artista
+En React Native los estilos tienen dos grandes particularidades:
+- Se definen por cada componente y en forma de objeto de JS (**CSS in JS**)
+- Suele usarse **Flexbox** para definir la estructura (o _layout_)
+
+Esto es un cambio de paradigma si venimos de la web, donde estamos acostumbrados a usar **CSS** y rara vez usamos **Flexbox**. Estos cambios tienen fuertes fundamentos, sobre todo el de estilos _inline_, que pueden ver [acá](http://blog.vjeux.com/2014/javascript/react-css-in-js-nationjs.html).
+
+En este caso vamos a armar un componente que llamaremos `Artista` para mostrar la información de cada artista. Para eso:
+1. Creamos un nuevo archivo `Artista.js` dentro de la carpeta `components`
+1. Definimos la estructura básica del componente. Para eso es buena idea colores de fondo para cada sección del componente y así ir reconociendo más fácilmente cómo funciona **flexbox** y qué es lo que realmente está sucediendo.
+
+#### TIPS
+> Las imágenes que usamos via _network_ (es decir, no locales) necesitan un tamaño definido específicamente. Por defecto tienen un ancho y alto de 0 píxeles, y es por eso que necesitamos definir esas propiedades en su estilo para poder verlas.
+
+> Poner `backgroundColor` al estilo de cada parte del componente nos ayuda a ver cuánto ocupa cada uno y es muy útil para poder definir la estructura del mismo.
+
+> Iconos: Expo ya contiene un set de iconos que podés usar. Podés ver más [acá](https://docs.expo.io/versions/latest/guides/icons.html) 
+
+### Conclusión
+#### De React a React Native
+- La curva de aprendizaje de React Native es mucho menor si ya conocemos React y lo que se aprende en un lado suele servir para el otro
+- Reusar código es posible pero... la UI suele cambiar bastante de web a mobile, por lo que nos conviene manejarlo por separado. Lo bueno es que la parte de _lógica de la aplicación_ suele poderse aprovechar casi en su totalidad.
+- 
