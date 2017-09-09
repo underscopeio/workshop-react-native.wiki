@@ -35,3 +35,71 @@ const artistas = new Array(500).fill(artista).map((artista, i) => ({ ...artista,
 ```
 
 Ahora podemos notar que la vista se _renderiza_ más rápido y si miramos la _barra de scroll_ a la derecha de la pantalla van a poder corroborar que los elementos se van _cargando_ a medida que _scrolleamos_: a medida que nos acercamos al final nuevos elementos se _renderizan_.
+
+#### Consumiendo una API para traer artistas
+Para terminar esta parte vamos a reemplazar el listado de artistas por uno verdadero, consumiendo un JSON usando `fetch`.
+
+Vamos a aprovechar la carpeta `api` y crear un archivo `artistas.js` en el que exportaremos un método que haga fetch a la url: COMPLETAR_CON_URL. ([ayuda](#fetcheando-artistas))
+
+El primer problema que nos vamos a encontrar es que el formato que nos devuelve la API de **Spotify** no es el que nosotros habíamos definido por cada artista. Por eso, además de hacer el fetch, vamos a formatear cada artista como nos conviene. ([ayuda](#formateando-artistas))
+
+Finalmente incluimos `api/artists.js` desde `HomeScreen.js` y lo llamamos en el `componentDidMount`. ([ayuda](#usando-la-api))
+
+### Ayuda
+#### Fetcheando artistas
+```js
+export const obtenerArtistas = () => {
+  return fetch(COMPLETAR_URL).then(res => res.json())
+}
+```
+
+#### Formateando artistas
+```js
+export const obtenerArtistas = () => {
+  return fetch(COMPLETAR_URL).then(res => res.json()).then(response =>
+    response.artists.items.map(artist => ({
+      name: artist.name,
+      key: artist.id,
+      image: artist.images[1] && artist.images[1].url,
+    }))
+  )
+}
+```
+
+### Usando la API
+```js
+/* HomeScreen.js */
+import React from 'react'
+import { Image, Platform, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import Artista from '../components/Artista'
+import { obtenerArtistas } from '../api/artistas'
+
+export default class HomeScreen extends React.Component {
+  static navigationOptions = {
+    header: null,
+  }
+
+  state = {
+    artistas: [],
+  }
+
+  componentDidMount() {
+    obtenerArtistas().then(artistas => this.setState({ artistas }))
+  }
+
+  renderItem = ({ item }) => <Artista datos={item} />
+
+  render() {
+    const { artistas } = this.state
+    return <FlatList data={artistas} renderItem={this.renderItem} />
+  }
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingTop: 20,
+    backgroundColor: '#fff',
+  },
+})
+```
