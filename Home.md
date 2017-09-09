@@ -1,5 +1,5 @@
 ### Intro
-En este workshop vamos a replicar la aplicación web que se hizo en el [workshop de React](https://github.com/leoasis/workshop-pensando-en-react) dado por nuestro amigo @lenny. Se trata de una app que permite ver artistas de **Spotify** y marcar algunos de ellos como favoritos.
+En este workshop vamos a replicar la aplicación web que se hizo en el [workshop de React](https://github.com/leoasis/workshop-pensando-en-react) que hizo nuestro amigo @lenny. Se trata de una app que permite ver artistas de **Spotify** y marcar algunos de ellos como favoritos.
 Para eso tendremos una aplicación con navegación basada en tabs: uno para la `Home` que muestra el listado de todos los artistas y otro de `Favoritos` en el que veremos sólo aquellos que seleccionemos como nuestros preferidos.
 
 ### Creando el proyecto
@@ -11,7 +11,7 @@ Para eso tendremos una aplicación con navegación basada en tabs: uno para la `
  * **Live Reload**: al hacer un cambio en tu código la aplicación **se reinicia** con los cambios aplicados
  * **Hot Reload**: al hacer un cambio en tu código la aplicación **NO se reincia** pero muestra los cambios aplicados. (NOTA: en ciertos casos los cambios no se reflejan y hace falta reiniciar la app)
 
-### Empezando a desarrollar nuestra aplicación
+### Desarrollando nuestra aplicación
 #### 1) Definiendo la estructura básica de tabs y pantallas
 Siempre es recomendable usar un sistema de versionado desde el principio de nuestro proyecto, en este caso usando `git`. Por eso lo primero que vamos a hacer es hacer un _commit_ inicial.
 
@@ -28,14 +28,51 @@ Esto es un cambio de paradigma si venimos de la web, donde estamos acostumbrados
 
 En este caso vamos a armar un componente que llamaremos `Artista` para mostrar la información de cada artista. Para eso:
 1. Creamos un nuevo archivo `Artista.js` dentro de la carpeta `components`
-1. Definimos la estructura básica del componente. Para eso es buena idea colores de fondo para cada sección del componente y así ir reconociendo más fácilmente cómo funciona **flexbox** y qué es lo que realmente está sucediendo.
+1. Definimos la estructura básica del componente (podés usar [esta estructura](#estructura-para-componente-de-artista) sin estilos para comenzar)
+    > TIP: usar un `backgroundColor` distinto para cada sección puede ser muy útil para esta tarea!
+1. Agregamos la imagen del artista usando el componente [`<Image>`](https://facebook.github.io/react-native/docs/image.html) de React Native. 
+    > TIP: las imágenes que usamos via _network_ (es decir, no locales sino via url) necesitan un tamaño definido específicamente. Por defecto tienen un ancho y alto de 0 píxeles, probá con un `width` y `height` de 150 por ejemplo.
+1. Usamos alguno de los [íconos de Expo](https://docs.expo.io/versions/latest/guides/icons.html) para marcar los artistas favoritos.
+1. Definimos la estructura definitiva usando las propiedades de estilo `flexDirection`, `justifyContent`, `alignItems` junto con las ya conocidas `margin`, `textAlign`, etc.
+
+##### Estructura para componente de Artista
+```js
+import React, { Component } from 'react'
+import { View, Text, Image, StyleSheet } from 'react-native'
+
+const artist = {
+  name: 'Luis Alberto Spinneta',
+  image: 'https://lh6.googleusercontent.com/eOcwBtI4_kBP2prhL0A5puNNUCNAlawW6guVHltl6L4=s865-no',
+}
+
+export default class Artista extends Component {
+  render() {
+    return (
+      <View style={styles.container}>
+        <Image source={{ uri: artist.image }} style={styles.image} />
+        <View style={styles.info}>
+          <Text style={styles.nombre}>{artist.name}</Text>
+          <Text style={styles.corazon}>Icono corazon</Text>
+        </View>
+      </View>
+    )
+  }
+}
+
+const styles = new StyleSheet.create({
+  container: {},
+  image: {},
+  info: {},
+  nombre: {},
+  corazon: {},
+})
+
+```
 
 #### TIPS
-> Las imágenes que usamos via _network_ (es decir, no locales) necesitan un tamaño definido específicamente. Por defecto tienen un ancho y alto de 0 píxeles, y es por eso que necesitamos definir esas propiedades en su estilo para poder verlas.
 
 > Poner `backgroundColor` al estilo de cada parte del componente nos ayuda a ver cuánto ocupa cada uno y es muy útil para poder definir la estructura del mismo.
 
-> Iconos: Expo ya contiene un set de iconos que podés usar. Podés ver más [acá](https://docs.expo.io/versions/latest/guides/icons.html) 
 
 ### Conclusión
 #### De React a React Native
